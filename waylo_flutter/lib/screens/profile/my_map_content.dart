@@ -1019,14 +1019,10 @@ class MyMapContentWidgetState extends State<MyMapContentWidget> with AutomaticKe
 
   /// 시간 기반 스타일 가져오기
   String _getTimeBasedStyle() {
-    final now = DateTime.now();
-    final hour = now.hour;
-
-    if (hour >= 6 && hour < 18) {
-      return MapboxStyles.MAPBOX_STREETS;
-    } else {
-      return MapboxStyles.MAPBOX_STREETS;
-    }
+    final hour = DateTime.now().hour;
+    return (hour >= 6 && hour < 18)
+        ? MapboxStyles.MAPBOX_STREETS
+        : MapboxStyles.DARK;
   }
 
   /// 프로필 이미지를 원형으로 처리

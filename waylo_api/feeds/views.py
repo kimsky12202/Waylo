@@ -39,26 +39,21 @@ def extract_photo_date_from_exif(image_file):
     EXIF 데이터에서 촬영 날짜 추출
     """
     try:
-        img = Image.open(image_file)
-        exif_data = img._getexif()
-        
-        if exif_data is not None:
-            for tag_id, value in exif_data.items():
-                tag_name = ExifTags.TAGS.get(tag_id, tag_id)
-                
-                # 날짜 정보 추출
-                if tag_name == 'DateTimeOriginal' or tag_name == 'DateTime':
-                    try:
-                        date_str = value
-                        photo_date = datetime.strptime(date_str, '%Y:%m:%d %H:%M:%S')
-                        return photo_date
-                    except Exception:
-                        pass
-        
-        img.close()
+        with Image.open(image_file) as img:
+            exif_data = img._getexif()
+
+            if exif_data is not None:
+                for tag_id, value in exif_data.items():
+                    tag_name = ExifTags.TAGS.get(tag_id, tag_id)
+
+                    if tag_name == 'DateTimeOriginal' or tag_name == 'DateTime':
+                        try:
+                            return datetime.strptime(value, '%Y:%m:%d %H:%M:%S')
+                        except Exception:
+                            pass
     except Exception:
         pass
-    
+
     return None
 
 
@@ -134,9 +129,9 @@ def create_feed(request):
     새로운 피드를 생성하는 API
     """
     try:
-        logger.error(f"요청 받음: {request.method}")
-        logger.error(f"요청 데이터: {request.data}")
-        logger.error(f"요청 FILES: {request.FILES}")
+        logger.debug(f"요청 받음: {request.method}")
+        logger.debug(f"요청 데이터: {request.data}")
+        logger.debug(f"요청 FILES: {request.FILES}")
 
         if 'image' not in request.FILES:
             return Response({'error': '이미지를 업로드해야 합니다.'}, status=status.HTTP_400_BAD_REQUEST)
@@ -191,7 +186,6 @@ def create_feed(request):
 
         try:
             with Image.open(file_path) as img:
-                from PIL import ImageOps
                 img = ImageOps.exif_transpose(img)
 
                 width, height = img.size

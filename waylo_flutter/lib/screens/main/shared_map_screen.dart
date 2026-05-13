@@ -237,7 +237,7 @@ class _FeedCardState extends State<FeedCard> {
   static const String _locationNameKey = 'location_name';
 
   // 지도 관련 상수들
-  static const String _accessTokenEnvKey = "ACCESS_TOKEN";
+  static const String _accessTokenEnvKey = 'ACCESS_TOKEN';
   String mapboxToken = const String.fromEnvironment('MAPBOX_TOKEN');
   static const String _mapboxStaticBaseUrl =
       "https://api.mapbox.com/styles/v1/mapbox/streets-v11/static/";
@@ -1296,7 +1296,7 @@ class _FeedCardState extends State<FeedCard> {
   }) {
     const String accessToken = String.fromEnvironment(
       _accessTokenEnvKey,
-      defaultValue: _defaultAccessToken,
+      defaultValue: '',
     );
     final double lng = widget.feed.longitude;
     final double lat = widget.feed.latitude;
